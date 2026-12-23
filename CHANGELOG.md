@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.1 (2026-12-23)
+
+- No skill changes. The 1.3.0 publish attempt was rejected by the ClawHub
+  scanner because a stray `skills/triz/scripts/__pycache__/*.pyc` from a local
+  test run was uploaded with the folder; ClawHub cannot inspect packaged
+  Python bytecode. The cache is removed, and 1.3.1 is the same content as
+  1.3.0.
+
 ## 1.3.0 (2026-12-23)
 
 - ClawHub catalog metadata: the skill folder now carries
