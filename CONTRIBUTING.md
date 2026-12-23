@@ -22,6 +22,8 @@ skills/triz/
 ├── templates/          # plan-short.md, plan-full.md
 ├── data/               # parameters, principles, matrix, separation, check status
 ├── scripts/            # matrix_lookup.py (standard library only)
+├── agents/             # openai.yaml: catalog display name, short description, icon paths
+├── assets/             # icon.png for the catalog card (same bytes as .claude-plugin/icon.png)
 └── examples/           # worked examples, plus TEMPLATE.md
 .claude-plugin/         # marketplace.json, plugin.json and icon for Claude Code
 tools/build_zip.py      # builds the Claude.ai release zip

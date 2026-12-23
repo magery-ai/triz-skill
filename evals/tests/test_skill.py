@@ -159,3 +159,28 @@ class QuestionBudgetTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CatalogMetadataTest(unittest.TestCase):
+    """The ClawHub catalog card reads agents/openai.yaml and its icon files."""
+
+    def test_openai_yaml_declares_icon_paths(self):
+        text = read("agents/openai.yaml")
+        small = re.search(r"^\s+icon_small:\s*\"?([^\"\n]+)\"?$", text, re.M)
+        large = re.search(r"^\s+icon_large:\s*\"?([^\"\n]+)\"?$", text, re.M)
+        self.assertIsNotNone(small, "openai.yaml needs icon_small")
+        self.assertIsNotNone(large, "openai.yaml needs icon_large")
+        for match in (small, large):
+            path = match.group(1).strip().removeprefix("./")
+            self.assertTrue((SKILL / path).is_file(), f"missing icon file: {path}")
+
+    def test_card_icon_matches_plugin_icon(self):
+        plugin_icon = ROOT / ".claude-plugin" / "icon.png"
+        skill_icon = SKILL / "assets" / "icon.png"
+        self.assertEqual(plugin_icon.read_bytes(), skill_icon.read_bytes())
+
+    def test_short_description_fits_the_catalog_limit(self):
+        text = read("agents/openai.yaml")
+        match = re.search(r"^\s+short_description:\s*\"([^\"]+)\"$", text, re.M)
+        self.assertIsNotNone(match)
+        self.assertTrue(0 < len(match.group(1)) <= 300)

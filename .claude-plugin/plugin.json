@@ -1,6 +1,6 @@
 {
   "name": "triz",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Structured inventive problem solving with TRIZ: finds the contradiction, maps it to inventive principles, turns them into concrete actions, validates with the user, and outputs a short and full plan.",
   "author": {
     "name": "magery.ai",

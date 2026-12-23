@@ -37,6 +37,12 @@ For any agent the [skills CLI](https://skills.sh) supports:
 npx skills add magery-ai/triz-skill --skill triz
 ```
 
+## ClawHub
+
+```bash
+clawhub install @magery-ai/triz-skill
+```
+
 ## Manual copy
 
 Copy the folder into your agent's skills folder. For Claude Code:

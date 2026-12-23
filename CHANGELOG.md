@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 (2026-12-23)
 
+- ClawHub catalog metadata: the skill folder now carries
+  `skills/triz/assets/icon.png`, declared in
+  `skills/triz/agents/openai.yaml` (`icon_small`, `icon_large`), so the ClawHub
+  card shows the icon the Claude plugin already has. The skill frontmatter adds
+  `license: MIT` and the `metadata.openclaw` emoji and homepage. README.md and
+  INSTALL.md document `clawhub install @magery-ai/triz-skill`, and a test
+  guards the icon paths, the shared icon bytes and the 300-character
+  `short_description` limit.
 - Evals re-run 3 times per arm, the baseline included (78 conversations,
   39 blind comparisons). With the skill: 123.3 of 124 items on average and
   preferred in 38 of 39 comparisons; without: 71 of 124. README Results,

@@ -67,6 +67,12 @@ upload it under Settings > Capabilities > Skills.
 npx skills add magery-ai/triz-skill --skill triz
 ```
 
+**ClawHub:**
+
+```bash
+clawhub install @magery-ai/triz-skill
+```
+
 **Agents without skill support** (Cursor rules, Copilot, Windsurf, Cline):
 copy [`portable/AGENTS.md`](portable/AGENTS.md) into your project.
 
